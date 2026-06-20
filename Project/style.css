@@ -1,0 +1,325 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      opacity: 0.85;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .page {
+      display: none;
+      padding: 28px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #1e3a8a;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-banner {
+      background: #1e3a8a;
+      color: white;
+      border-radius: 10px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+    }
+
+    .welcome-banner h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .welcome-banner p {
+      font-size: 15px;
+      opacity: 0.88;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .metric {
+      background: #f0f0f0;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .metric p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .metric h2 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .metric.blue h2  { color: #1e3a8a; }
+    .metric.green h2 { color: #0f6e56; }
+    .metric.amber h2 { color: #854f0b; }
+    .metric.red h2   { color: #a32d2d; }
+
+    label {
+      font-size: 13px;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    input[type=password],
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      background: white;
+      color: #222;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .err {
+      font-size: 12px;
+      color: #a32d2d;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      padding: 9px 20px;
+      border-radius: 7px;
+      border: 1px solid #ccc;
+      background: white;
+      color: #222;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn:hover { background: #f0f0f0; }
+
+    .btn-primary {
+      background: #1e3a8a;
+      color: white;
+      border-color: #1e3a8a;
+    }
+
+    .btn-primary:hover { background: #163070; }
+
+    .btn-primary:disabled {
+      background: #9aaddd;
+      border-color: #9aaddd;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: #0f6e56;
+      color: white;
+      border-color: #0f6e56;
+      font-size: 12px;
+      padding: 5px 12px;
+    }
+
+    .btn-success:hover { background: #085041; }
+
+    .btn-danger {
+      background: #a32d2d;
+      color: white;
+      border-color: #a32d2d;
+      font-size: 12px;
+      padding: 5px 12px;
+    }
+
+    .btn-danger:hover { background: #791f1f; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f0f0f0;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #444;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid #ebebeb;
+    }
+
+    tr:hover td { background: #fafafa; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-pass { background: #EAF3DE; color: #3B6D11; }
+    .badge-fail { background: #FCEBEB; color: #A32D2D; }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .tab {
+      padding: 9px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: #777;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      color: #1e3a8a;
+      border-bottom-color: #1e3a8a;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-row input,
+    .filter-row select {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .todo-item input[type=checkbox] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .todo-item span.task-name {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .todo-item span.done {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .todo-item .task-time {
+      font-size: 12px;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    .todo-bottom {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #ebebeb;
+    }
+
+    .grade-label {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #aaa;
+      padding: 28px 0;
+      font-size: 14px;
+    }

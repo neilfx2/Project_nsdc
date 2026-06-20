@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body ng-controller="AppController">
+
+  <header>
+    <h1>&#127979; Student Hub</h1>
+    <nav>
+      <a ng-click="goTo('home')"     ng-class="{active: page=='home'}">Home</a>
+      <a ng-click="goTo('students')" ng-class="{active: page=='students'}">Students</a>
+      <a ng-click="goTo('grades')"   ng-class="{active: page=='grades'}">Grade Calc</a>
+      <a ng-click="goTo('todo')"     ng-class="{active: page=='todo'}">To-Do</a>
+    </nav>
+  </header>
+
+
+  <div class="page" ng-class="{active: page=='home'}">
+
+    <div class="welcome-banner">
+      <h2>Welcome to Student Hub &#128075;</h2>
+      <p>Manage students, calculate grades, and track your daily tasks — all in one place.</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric blue">
+        <p>Total Students</p>
+        <h2>{{ students.length }}</h2>
+      </div>
+      <div class="metric green">
+        <p>Passed</p>
+        <h2>{{ passCount() }}</h2>
+      </div>
+      <div class="metric red">
+        <p>Failed</p>
+        <h2>{{ students.length - passCount() }}</h2>
+      </div>
+      <div class="metric amber">
+        <p>Pending Tasks</p>
+        <h2>{{ pendingTasks() }}</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-title">Recent Students</p>
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Course</th>
+          <th>City</th>
+          <th>Avg</th>
+          <th>Status</th>
+        </tr>
+        <tr ng-repeat="s in students | limitTo:5">
+          <td>{{ s.name }}</td>
+          <td>{{ s.course }}</td>
+          <td>{{ s.city }}</td>
+          <td>{{ s.avg }}</td>
+          <td>
+            <span class="badge" ng-class="s.avg >= 50 ? 'badge-pass' : 'badge-fail'">
+              {{ s.avg >= 50 ? 'Pass' : 'Fail' }}
+            </span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+
+
+  <div class="page" ng-class="{active: page=='students'}">
+
+    <p class="section-title">Student Management</p>
+
+    <div class="card">
+
+      <div class="tab-bar">
+        <button class="tab" ng-class="{active: tab=='list'}" ng-click="tab='list'">Student List</button>
+        <button class="tab" ng-class="{active: tab=='add'}"  ng-click="tab='add'; resetForm()">
+          {{ editingStudent ? 'Edit Student' : 'Add Student' }}
+        </button>
+      </div>
+
+      <div ng-if="tab=='list'">
+
+        <div class="filter-row">
+          <input type="text" ng-model="searchStudent" placeholder="Search by name or course...">
+          <select ng-model="filterCity">
+            <option value="">All cities</option>
+            <option ng-repeat="c in cities">{{ c }}</option>
+          </select>
+        </div>
+
+        <table>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>City</th>
+            <th>Avg</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+          <tr ng-repeat="s in students | filter:searchStudent | filter:{city: filterCity}">
+            <td>{{ $index + 1 }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.course }}</td>
+            <td>{{ s.city }}</td>
+            <td>{{ s.avg }}</td>
+            <td>
+              <span class="badge" ng-class="s.avg >= 50 ? 'badge-pass' : 'badge-fail'">
+                {{ s.avg >= 50 ? 'Pass' : 'Fail' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-success" ng-click="editStudent(s)">Edit</button>
+              &nbsp;
+              <button class="btn btn-danger"  ng-click="deleteStudent($index)">Delete</button>
+            </td>
+          </tr>
+          <tr ng-if="(students | filter:searchStudent | filter:{city: filterCity}).length == 0">
+            <td colspan="7" class="empty">No students found.</td>
+          </tr>
+        </table>
+
+      </div>
+
+      <div ng-if="tab=='add'">
+
+        <form name="stuForm" novalidate>
+
+          <div class="form-row">
+            <div>
+              <label>Student Name</label>
+              <input type="text" name="name" ng-model="form.name" placeholder="Enter name" required>
+              <p class="err" ng-if="stuForm.name.$dirty && stuForm.name.$error.required">Name is required.</p>
+            </div>
+            <div>
+              <label>Course</label>
+              <input type="text" name="course" ng-model="form.course" placeholder="e.g. BCA" required>
+              <p class="err" ng-if="stuForm.course.$dirty && stuForm.course.$error.required">Course is required.</p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>City</label>
+              <input type="text" name="city" ng-model="form.city" placeholder="Enter city" required>
+              <p class="err" ng-if="stuForm.city.$dirty && stuForm.city.$error.required">City is required.</p>
+            </div>
+            <div>
+              <label>Average Mark (0–100)</label>
+              <input type="number" name="avg" ng-model="form.avg" placeholder="0–100" min="0" max="100" required>
+              <p class="err" ng-if="stuForm.avg.$dirty && stuForm.avg.$error.required">Mark is required.</p>
+              <p class="err" ng-if="stuForm.avg.$dirty && (stuForm.avg.$error.min || stuForm.avg.$error.max)">Must be between 0 and 100.</p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" ng-click="saveStudent(stuForm)" ng-disabled="stuForm.$invalid">
+            {{ editingStudent ? 'Update Student' : 'Add Student' }}
+          </button>
+          &nbsp;
+          <button class="btn" ng-click="resetForm(); tab='list'">Cancel</button>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="page" ng-class="{active: page=='grades'}">
+
+    <p class="section-title">Grade Calculator</p>
+
+    <div class="card">
+      <div class="form-row">
+        <div>
+          <label>Student Name</label>
+          <input type="text" ng-model="gc.name" placeholder="Enter student name">
+        </div>
+        <div>
+          <label>Math (out of 100)</label>
+          <input type="number" ng-model="gc.math" placeholder="0–100" min="0" max="100">
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Science</label>
+          <input type="number" ng-model="gc.sci" placeholder="0–100" min="0" max="100">
+        </div>
+        <div>
+          <label>English</label>
+          <input type="number" ng-model="gc.eng" placeholder="0–100" min="0" max="100">
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Social</label>
+          <input type="number" ng-model="gc.soc" placeholder="0–100" min="0" max="100">
+        </div>
+        <div>
+          <label>Computer</label>
+          <input type="number" ng-model="gc.comp" placeholder="0–100" min="0" max="100">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" ng-if="gc.name">
+
+      <p class="section-title">Result for {{ gc.name }}</p>
+
+      <div class="metric-grid">
+        <div class="metric blue">
+          <p>Total</p>
+          <h2>{{ gcTotal() }}</h2>
+        </div>
+        <div class="metric amber">
+          <p>Average</p>
+          <h2>{{ gcAvg() }}</h2>
+        </div>
+        <div class="metric">
+          <p>Grade</p>
+          <h2>{{ gcGrade() }}</h2>
+        </div>
+        <div class="metric" ng-class="gcPass() ? 'green' : 'red'">
+          <p>Status</p>
+          <h2>{{ gcPass() ? 'Pass' : 'Fail' }}</h2>
+        </div>
+      </div>
+
+      <table>
+        <tr>
+          <th>Subject</th>
+          <th>Mark</th>
+          <th>Status</th>
+        </tr>
+        <tr ng-repeat="sub in gcSubjects()">
+          <td>{{ sub.name }}</td>
+          <td>{{ sub.mark }}</td>
+          <td>
+            <span class="badge" ng-class="sub.mark >= 35 ? 'badge-pass' : 'badge-fail'">
+              {{ sub.mark >= 35 ? 'Pass' : 'Fail' }}
+            </span>
+          </td>
+        </tr>
+      </table>
+
+    </div>
+
+    <div class="card" ng-if="!gc.name">
+      <p class="empty">Enter a student name above to see the result.</p>
+    </div>
+
+  </div>
+
+
+  <div class="page" ng-class="{active: page=='todo'}">
+
+    <p class="section-title">To-Do List</p>
+
+    <div class="card">
+
+      <div style="display:flex; gap:12px; margin-bottom:16px;">
+        <input
+          type="text"
+          ng-model="newTask"
+          placeholder="Enter a new task and press Add..."
+          style="margin-bottom:0; flex:1;"
+          ng-keyup="$event.keyCode == 13 && addTask()">
+        <button class="btn btn-primary" ng-click="addTask()">Add</button>
+      </div>
+
+      <p style="font-size:13px; color:#777; margin-bottom:12px;">
+        {{ pendingTasks() }} pending &nbsp;·&nbsp; {{ tasks.length - pendingTasks() }} completed
+      </p>
+
+      <div class="empty" ng-if="tasks.length == 0">No tasks yet. Add one above!</div>
+
+      <div class="todo-item" ng-repeat="task in tasks | filter:todoFilter">
+        <input type="checkbox" ng-model="task.done">
+        <span class="task-name" ng-class="{done: task.done}">{{ task.name }}</span>
+        <span class="task-time">{{ task.time | date:'h:mm a' }}</span>
+        <button class="btn btn-danger" ng-click="deleteTask($index)">Delete</button>
+      </div>
+
+      <div class="todo-bottom">
+        <button class="btn" ng-class="{'btn-primary': todoFilter==''}"          ng-click="todoFilter=''">All</button>
+        <button class="btn" ng-class="{'btn-primary': todoFilter=='pending'"    ng-click="setFilter('pending')">Pending</button>
+        <button class="btn" ng-class="{'btn-primary': todoFilter=='done'"       ng-click="setFilter('done')">Done</button>
+      </div>
+
+    </div>
+  </div>
+   <script src="script.js" defer></script>
+</body>
+</html>
